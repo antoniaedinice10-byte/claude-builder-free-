@@ -31,4 +31,11 @@ def show_config():
     if any(word in task for word in ["design", "logo", "imagem"]):
         return "designer"
 
-    return "programador"
+    return "programador" def plan_agents(task):
+    primary = choose_agent(task)
+
+    return {
+        "main_agent": primary,
+        "support_agents": ["programador", "designer"],
+        "task": task
+    }
