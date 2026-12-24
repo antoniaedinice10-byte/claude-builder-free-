@@ -1,0 +1,7 @@
+{
+  "project_name": "Claude Builder Free",
+  "manager": "manager",
+  "multi_agent": true,
+  "skills": true,
+  "mcp": true
+}
