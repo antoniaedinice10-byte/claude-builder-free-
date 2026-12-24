@@ -41,4 +41,17 @@ def get_available_agents():
 
 @mcp.tool()
 def get_project_config():
-    return show_config()
+    return show_config() @mcp.tool()
+def read_skill(skill_name: str):
+    from pathlib import Path
+
+    skill_path = (Path("skills") / f"{skill_name}.md").resolve()
+    skills_folder = Path("skills").resolve()
+
+    if not skill_path.is_relative_to(skills_folder):
+        return "Skill inválida."
+
+    if not skill_path.exists():
+        return "Skill não encontrada."
+
+    return skill_path.read_text(encoding="utf-8")
