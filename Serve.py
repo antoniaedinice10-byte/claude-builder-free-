@@ -45,7 +45,7 @@ def get_project_config():
 def read_skill(skill_name: str):
     from pathlib import Path
 
-    skill_path = (Path("skills") / f"{skill_name}.md").resolve()
+    skill_path = (Path("skills") / f"{skill_name}.md").resolve() 
     skills_folder = Path("skills").resolve()
 
     if not skill_path.is_relative_to(skills_folder):
@@ -53,5 +53,14 @@ def read_skill(skill_name: str):
 
     if not skill_path.exists():
         return "Skill não encontrada."
+ @mcp.tool()
+def list_skills():
+    from pathlib import Path
 
+    folder = Path("skills")
+    return [
+        file.stem
+        for file in folder.glob("*.md")
+        if file.is_file()
+    ]
     return skill_path.read_text(encoding="utf-8")
