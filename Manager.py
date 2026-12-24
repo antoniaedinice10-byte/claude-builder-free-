@@ -16,4 +16,19 @@ def show_agents():
     return get_agents()
 
 def show_config():
-    return get_config()
+    return get_config() def choose_agent(task):
+    task = task.lower()
+
+    if any(word in task for word in ["site", "html", "página"]):
+        return "criador_sites"
+
+    if any(word in task for word in ["aplicativo", "app", "android"]):
+        return "criador_apps"
+
+    if any(word in task for word in ["jogo", "game", "minecraft"]):
+        return "criador_jogos"
+
+    if any(word in task for word in ["design", "logo", "imagem"]):
+        return "designer"
+
+    return "programador"
