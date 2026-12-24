@@ -71,4 +71,8 @@ def select_agent(task: str):
     return {
         "agent": agent,
         "instructions": read_skill(agent)
-    }
+    } from manager import plan_agents
+
+@mcp.tool()
+def create_agent_plan(task: str):
+    return plan_agents(task)
