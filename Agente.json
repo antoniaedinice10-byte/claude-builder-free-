@@ -1,0 +1,10 @@
+{
+  "manager": "Agente Gerenciador",
+  "agents": [
+    "Programador",
+    "Criador de Sites",
+    "Criador de Aplicativos",
+    "Especialista em Jogos",
+    "Especialista em Design"
+  ]
+}
