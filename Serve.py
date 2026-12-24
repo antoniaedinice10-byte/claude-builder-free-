@@ -63,4 +63,12 @@ def list_skills():
         for file in folder.glob("*.md")
         if file.is_file()
     ]
-    return skill_path.read_text(encoding="utf-8")
+    return skill_path.read_text(encoding="utf-8") from manager import choose_agent
+
+@mcp.tool()
+def select_agent(task: str):
+    agent = choose_agent(task)
+    return {
+        "agent": agent,
+        "instructions": read_skill(agent)
+    }
