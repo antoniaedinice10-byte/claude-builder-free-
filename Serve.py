@@ -33,4 +33,12 @@ def write_file(filename: str, content: str):
     path.write_text(content, encoding="utf-8")
     return "Arquivo criado com sucesso!"
 
-app = mcp.streamable_http_app()
+app = mcp.streamable_http_app() from manager import show_agents, show_config
+
+@mcp.tool()
+def get_available_agents():
+    return show_agents()
+
+@mcp.tool()
+def get_project_config():
+    return show_config()
