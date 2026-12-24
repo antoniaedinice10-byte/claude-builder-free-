@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -16,7 +17,9 @@ def show_agents():
     return get_agents()
 
 def show_config():
-    return get_config() def choose_agent(task):
+    return get_config()
+
+def choose_agent(task):
     task = task.lower()
 
     if any(word in task for word in ["site", "html", "página"]):
@@ -31,7 +34,9 @@ def show_config():
     if any(word in task for word in ["design", "logo", "imagem"]):
         return "designer"
 
-    return "programador" def plan_agents(task):
+    return "programador"
+
+def plan_agents(task):
     primary = choose_agent(task)
 
     return {
